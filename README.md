@@ -30,6 +30,24 @@ I prepared monthly housing data for analysis and helped analyze how Ontario's ho
 | Price modeling | Standardized the modeling data, removed three overlapping CPI series, and trained a TensorFlow/Keras regression model with 161 benchmark outputs. Streamlit displays actual-versus-estimated plots and lets users look up saved estimates by region, property type, and month. |
 | Application prototypes | Built an Amazon Lex chatbot demo and a separate Streamlit listing and purchase demo using Solidity, Web3.py, ERC-721 tokens, and Piñata. The token workflow demonstrates listing metadata and transfers in a blockchain environment. Real property ownership and deed transfers are outside its scope. |
 
+## One-month-ahead backtest
+
+A chronological backtest evaluated 161 regional and property-type benchmark series from July 2020 through June 2023. The [backtest script](analysis/backtest.py) trains a scikit-learn neural network with the same hidden-layer widths as the original Keras model on August 2008 through June 2020. It fits both scalers on training months only and uses economic indicators from two months before the target month. The baseline uses the previous month's observed benchmark.
+
+| Model | Mean absolute error (CAD) | Root mean squared error (CAD) |
+| --- | ---: | ---: |
+| Neural network | $122,100.67 | $146,427.64 |
+| Last known benchmark | **$16,075.53** | **$20,898.77** |
+
+The last known benchmark had lower mean absolute error on all 161 series. Use it as the benchmark for future model development. Errors are pooled across all series and test months. This historical comparison assumes the previous month's benchmark was available at forecast time. The dataset lacks publication dates and historical data vintages.
+
+Reproduce the comparison from the repository root with Python 3.11 or newer:
+
+```bash
+python -m pip install numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python analysis/backtest.py
+```
+
 ## How to use the results
 
 Use the benchmark charts to compare markets and property types before looking at individual comparable sales. If extending the model for forecasting, use a chronological holdout, fit preprocessing on training months only, and compare against a last-observed-price baseline. Report dollar errors by region and property type, and use only inputs that would have been available at the forecast date.
