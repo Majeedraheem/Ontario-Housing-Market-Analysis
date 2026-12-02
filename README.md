@@ -1,6 +1,8 @@
 # Ontario Housing Market Analysis & Price Modeling
 
-A FinTech Bootcamp team project that uses monthly housing data to compare Ontario home-price trends, simulate market scenarios, and estimate benchmark prices by region and property type.
+Our FinTech Bootcamp team built a Streamlit prototype to compare Ontario home-price trends, simulate scenarios, and estimate benchmarks by region and property type. I prepared monthly housing data, analyzed benchmark trends, and contributed to the Amazon Lex chatbot.
+
+**Main finding.** The prior-month benchmark produced lower one-month-ahead error than the neural network across all 161 series in the chronological backtest.
 
 [Streamlit demo](https://ontariohousingmarketanalysis.streamlit.app/) · [Market analysis slides](Presentation1.pptx) · [Modeling slides](Presentation2.pptx) · [Prototype slides](Presentation3.pptx)
 
@@ -18,7 +20,17 @@ I prepared monthly housing data for analysis and helped analyze how Ontario's ho
 - **The Monte Carlo example produced a wide range of outcomes.** The middle 95% of the documented 10-year simulation for a $1 million starting value fell between approximately **$1.66 million and $2.69 million**. The range reflects the simulation assumptions and historical movements in the Ontario composite benchmark.
 - **The team reported a test R² of 0.989 for the multi-output neural network.** The app randomly splits months and fits the scaler before splitting, so this score cannot establish performance on future months. See the [model implementation](streamlit/machinelearning.py).
 
+### Benchmark prices by property type
+
 ![Ontario benchmark prices by property type](Images/OntarioBenchmarks.png)
+
+### Ontario price trends over time
+
+![Ontario Home Price Index](Images/OntarioHPI.png)
+
+### Market scenario simulation
+
+![Monte Carlo housing scenario](Images/MonteCarlo.png)
 
 ## Data and approach
 
